@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handstand Foundations — Training Log</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1218;--panel:#151e28;--panel2:#1b2935;--line:#30404e;--text:#edf3f7;--muted:#9cabb8;--mint:#8bd3c7;--gold:#f0c987;--red:#ed9999}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#111d27,#0d1218 55%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header,main{max-width:1080px;margin:auto;padding-left:20px;padding-right:20px}header{padding-top:32px;padding-bottom:20px}h1{font-size:clamp(29px,5vw,43px);line-height:1.08;letter-spacing:-.04em;margin:7px 0 10px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}.sub,.muted{color:var(--muted)}.sub{max-width:720px;margin:0}main{padding-bottom:50px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:13px;margin:12px 0 20px}.panel,.session{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.panel h2{font-size:17px;margin:0 0 10px}.stats{display:flex;gap:25px;flex-wrap:wrap}.stat strong{display:block;font-size:26px}.stat span{font-size:12px;color:var(--muted)}.bar{height:7px;background:#293846;border-radius:20px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:var(--mint)}
+.tabs,.actions,.sessionpick{display:flex;gap:8px;flex-wrap:wrap}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:25px 0 13px}.tab,button{font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--panel2);color:var(--text);cursor:pointer}.tab.active,button.primary{background:var(--mint);border-color:var(--mint);color:#10201e;font-weight:750}button:hover,.tab:hover{filter:brightness(1.12)}button:disabled{opacity:.45;cursor:not-allowed}
+.sessionpick{margin:12px 0}.pick{flex:1;min-width:130px;text-align:left;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;cursor:pointer}.pick strong{display:block}.pick small{color:var(--muted)}.pick.active{border-color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint);background:#192a2d}
+.sessionhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.sessionhead h2{font-size:23px;margin:0}.pill{font-size:11px;color:var(--mint);border:1px solid #42665f;border-radius:30px;padding:4px 9px}
+.notice{background:#24221c;border-left:3px solid var(--gold);padding:10px 12px;border-radius:0 9px 9px 0;color:#ddd4c4;font-size:13px;margin:13px 0}
+.exercise{display:grid;grid-template-columns:24px minmax(0,1fr) 100px;gap:10px;align-items:start;padding:13px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise input[type=checkbox]{width:19px;height:19px;accent-color:var(--mint);margin-top:3px}.progression{font-size:12px;color:var(--mint);margin-top:5px}.exname{font-weight:700}.dose{color:var(--gold);font-size:13px;margin-top:2px}.cue{font-size:13px;color:var(--muted);margin-top:3px}.actual{width:100%;background:#0e151d;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px}
+.field{margin-top:13px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}textarea,input[type=date],input[type=text]{width:100%;background:#0e151d;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit}textarea{min-height:72px;resize:vertical}
+.goalbox{margin-top:15px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#111a23}.goalbox h3{margin:0 0 4px;font-size:16px}.goalbox p{margin:4px 0;color:var(--muted);font-size:13px}.goalbox .bar{margin:10px 0}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0 12px}.milestones{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.mile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}.mile b{display:block}.mile small{color:var(--mint)}.mile p{font-size:13px;color:var(--muted);margin:7px 0 0}
+.historyitem{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.historyitem:last-child{border:0}.historyitem small{display:block;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.milestones{grid-template-columns:1fr}.exercise{grid-template-columns:23px minmax(0,1fr)}.actual{grid-column:2;width:120px}.pick{min-width:42%}}
+</style></head>
+<body>
+<header><div class="eyebrow">Flexible training plan · 10–15 minutes per session</div><h1>Handstand Foundations</h1><p class="sub">Build shoulder strength, overhead mobility and confidence at your own pace. Choose a session whenever you train—there are no assigned weekdays. Advance exercise levels by reaching the goals, not by following a calendar.</p></header>
+<main>
+<div class="grid">
+ <section class="panel"><h2>Training snapshot</h2><div class="stats"><div class="stat"><strong id="sessionsCount">0</strong><span>Sessions logged</span></div><div class="stat"><strong id="strengthCount">0</strong><span>Strength sessions</span></div><div class="stat"><strong id="pullupStage">1/5</strong><span>Pull-up cycle</span></div></div><div class="bar"><i id="consistencyBar"></i></div><p class="muted" style="font-size:12px;margin:8px 0 0">Aim for 2–3 strength sessions weekly, with at least one day between them. Mobility sessions can be added between strength days.</p></section>
+ <section class="panel"><h2>Current focus</h2><div id="currentFocus" style="font-size:21px;font-weight:750">Level 1 · Incline push-ups</div><p id="focusDescription" class="muted" style="font-size:13px;margin:6px 0 0"></p><div class="field"><label for="startDate">Optional start date</label><input id="startDate" type="date"></div></section>
+</div>
+<div class="toolbar"><div><div class="eyebrow">Choose a session</div><div class="muted" style="font-size:13px">Pick any session; repeat or rest as needed.</div></div><div class="tabs"><button class="tab active" data-view="log">Log workout</button><button class="tab" data-view="history">History</button><button class="tab" data-view="goals">Goals & levels</button></div></div>
+<div id="logView">
+ <div class="sessionpick" id="sessionPicker"></div>
+ <section class="session">
+  <div class="sessionhead"><div><div class="eyebrow" id="sessionCategory">STRENGTH</div><h2 id="sessionTitle">Strength A</h2><p id="sessionDuration" class="muted" style="margin:3px 0 0">12–15 min</p></div><span class="pill" id="sessionTag">SHOULDER + PULL</span></div>
+  <div class="notice" id="sessionNote"></div><div id="exerciseList"></div>
+  <div class="field"><label for="sessionNotes">Session notes · effort, mobility, observations</label><textarea id="sessionNotes" placeholder="How did it feel? Note any improvement, discomfort or changes."></textarea></div>
+  <div class="actions"><button class="primary" id="saveSession">Save session</button><button id="clearChecks">Clear checks</button><button id="resetForm">Reset form</button></div>
+ </section>
+ <section class="goalbox" id="activeGoal"></section>
+</div>
+<div id="historyView" hidden><section class="panel"><div class="sectionhead" style="margin-top:0"><h2>Training history</h2><button id="exportData">Export JSON</button></div><div id="historyList" class="muted">No sessions saved yet.</div></section></div>
+<div id="goalsView" hidden><section class="panel"><h2>Progression goals</h2><p class="muted" style="font-size:13px">Complete the target with clean form on two separate sessions before advancing. You control when a level is achieved.</p><div id="milestones" class="milestones"></div></section><div class="notice">Pain-free movement and control take priority. Do not force shoulder range or train through wrist/shoulder pain. If limited overhead mobility is painful or persistent, get it assessed.</div></div>
+</main><footer>Saved locally in this browser on this device. Export a JSON backup periodically.</footer>
+<script>
+const templates=[
+{id:"sa",title:"Strength A",category:"STRENGTH",tag:"SHOULDER + PULL",duration:"12–15 min",note:"Keep 2–4 reps in reserve on pressing work. Pull-ups follow the next step in the Russian Fighter-style sequence. Rest at least one day before the next strength session.",items:[
+["Wrist warm-up","1 min","Gentle circles and pain-free wrist rocks."],
+["Wall slides","2 × 8–10","Only use a range you can control without arching your lower back."],
+["Incline scapular push-ups","2 × 10","Hands on wall or bench; elbows straight, move shoulder blades."],
+["Push-up progression","See current level","Use the current level shown below. Smooth reps; stop before form breaks."],
+["Pull-ups · Russian Fighter progression","See next set sequence","Use strict reps, full comfortable range and no grinding. Rest 2–3 min between sets."]]},
+{id:"sb",title:"Strength B",category:"STRENGTH",tag:"SHOULDER + PULL",duration:"12–15 min",note:"Keep this session controlled. Use the same pull-up sequence progression as Strength A; do not add extra pull-up volume between strength sessions.",items:[
+["Wrist warm-up","1 min","Gentle circles and pain-free wrist rocks."],
+["Supine shoulder flexion","2 × 8","Lie on your back; move arms overhead while keeping ribs controlled."],
+["Quadruped shoulder taps","2 × 8 / side","From hands and knees, touch opposite shoulder without rotating your torso."],
+["Push-up progression","See current level","Use the current level shown below. Maintain a stable trunk."],
+["Pull-ups · Russian Fighter progression","See next set sequence","Strict reps, no kipping. Rest 2–3 min between sets."],
+["Downward dog hold","2 × 20 sec","Push the floor away; bend knees if needed and stay in comfortable range."]]},
+{id:"ma",title:"Mobility A",category:"MOBILITY",tag:"SHOULDER RANGE",duration:"10–12 min",note:"Easy, unforced practice. Do not chase range by arching your back or forcing your shoulders.",items:[
+["Wrist rocks","2 × 10","Gently shift shoulders forward over hands."],
+["Supine shoulder flexion","2 × 8","Keep lower ribs down; stop before compensation."],
+["Wall slides","2 × 10","Smooth controlled movement."],
+["Quadruped thoracic rotation","1 × 8 / side","Rotate through the upper back gently."]]},
+{id:"mb",title:"Mobility B",category:"MOBILITY",tag:"WRIST + CONTROL",duration:"10–12 min",note:"Keep this restorative. This session should leave you feeling better, not fatigued.",items:[
+["Wrist circles","30 sec","Move gently in both directions."],
+["Wrist rocks","2 × 10","Stay in a comfortable range."],
+["Wall slides","2 × 10","Avoid rib flare; use a comfortable range."],
+["Downward dog","3 × 20 sec","Push the floor away without forcing arms alongside ears."],
+["Quadruped thoracic rotation","1 × 8 / side","Slow and gentle."]]},
+{id:"tech",title:"Technique & stability",category:"TECHNIQUE",tag:"LIGHT PRACTICE",duration:"10–12 min",note:"No kick-ups yet. Keep this practice easy and focus on comfortable shoulder positioning.",items:[
+["Wrist warm-up","1 min","Gentle circles and rocks."],
+["Wall slides","2 × 10","Controlled overhead movement."],
+["Incline scapular push-ups","2 × 10","Easy, deliberate repetitions."],
+["Downward dog hold","3 × 20 sec","Active shoulders within comfortable range."],
+["Shoulder flexion practice","2 × 8","Supine shoulder flexion or wall slides."]]},
+{id:"rec",title:"Recovery mobility",category:"RECOVERY",tag:"EASY DAY",duration:"8–10 min",note:"Optional easy session. Skip any movement that feels irritating.",items:[
+["Gentle wrist mobility","1 min","No loaded stretching into discomfort."],
+["Supine shoulder flexion","2 × 8","Comfortable range only."],
+["Thoracic rotations","1 × 8 / side","Slow and relaxed."],
+["Easy shoulder movement","2 min","Choose comfortable wall slides or relaxed arm circles."]]}
+];
+const pushLevels=[
+{name:"Level 1 · Wall push-ups",exercise:"Wall push-ups",dose:"3 × 10",goal:"Complete 3 sets of 10 smooth wall push-ups, with a straight body and no shoulder discomfort.",cue:"Stand facing a wall; hands around chest height. Move closer to make it easier."},
+{name:"Level 2 · High incline push-ups",exercise:"High incline push-ups",dose:"3 × 10",goal:"Complete 3 × 10 at a stable counter-height or similarly high incline on two separate sessions.",cue:"Use a secure, non-slip surface. Keep body straight and elbows controlled."},
+{name:"Level 3 · Bench incline push-ups",exercise:"Bench incline push-ups",dose:"3 × 10",goal:"Complete 3 × 10 with hands on a stable bench or sturdy support on two separate sessions.",cue:"Lower the support only when all reps remain controlled."},
+{name:"Level 4 · Low incline push-ups",exercise:"Low incline push-ups",dose:"3 × 8–10",goal:"Complete 3 × 10 using a lower, stable support on two separate sessions.",cue:"Keep ribs and pelvis aligned; don't let the shoulders collapse."},
+{name:"Level 5 · Floor push-ups",exercise:"Floor push-ups",dose:"3 × 8–10",goal:"Complete 3 × 10 strict floor push-ups on two separate sessions.",cue:"Use a full controlled range that is comfortable for your shoulders."},
+{name:"Level 6 · Pike push-ups",exercise:"Pike push-ups",dose:"3 × 5",goal:"Complete 3 × 5 controlled pike push-ups with hips high, elbows tracking comfortably and no pain.",cue:"Start with a shallow range. Increase depth gradually; don't force overhead shoulder range."},
+{name:"Level 7 · Elevated pike push-ups",exercise:"Elevated pike push-ups",dose:"3 × 5",goal:"Complete 3 × 5 with feet elevated on a secure low support, maintaining control.",cue:"Only elevate feet when the floor pike variation is strong and comfortable."}
+];
+// Adapted to 3 strength sessions/week: advance one row per strength session, leave at least 48h between. Original daily RFP is not being run verbatim.
+const pullupCycle=[
+[5,4,3,2,1],[5,4,3,2,2],[5,4,3,3,2],[5,4,4,3,2],[5,5,4,3,2]
+];
+const store="handstandFoundationsFlexible_v2";
+let data=JSON.parse(localStorage.getItem(store)||'{"sessions":[],"pushLevel":0,"pullIndex":0,"startDate":""}');
+if(!Array.isArray(data.sessions))data.sessions=[];
+data.pushLevel=Math.min(Math.max(data.pushLevel||0,0),pushLevels.length-1);data.pullIndex=Math.max(data.pullIndex||0,0);
+let chosen="sa",checks={};
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem(store,JSON.stringify(data));renderStats();renderPicker()}
+function pullSets(){return pullupCycle[data.pullIndex%pullupCycle.length]}
+function currentPush(){return pushLevels[data.pushLevel]}
+function renderPicker(){$("sessionPicker").innerHTML=templates.map(t=>`<button class="pick ${chosen===t.id?"active":""}" data-id="${t.id}"><strong>${t.title}</strong><small>${t.duration} · ${t.category.toLowerCase()}</small></button>`).join("");document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{chosen=b.dataset.id;loadSession()})}
+function loadSession(){let t=templates.find(x=>x.id===chosen);$("sessionCategory").textContent=t.category;$("sessionTitle").textContent=t.title;$("sessionDuration").textContent=t.duration;$("sessionTag").textContent=t.tag;$("sessionNote").textContent=t.note;checks={};let list=$("exerciseList");list.innerHTML="";
+ let items=t.items.map(x=>[...x]);let strength=t.category==="STRENGTH";items.forEach((it,i)=>{if(it[0]==="Push-up progression"){let p=currentPush();it[0]=p.exercise;it[1]=p.dose;it[2]=p.cue}if(it[0].startsWith("Pull-ups")){it[1]=pullSets().join(" / ")+" reps · 5 sets";it[2]+=" Current cycle step "+(data.pullIndex%5+1)+" of 5."}});
+ items.forEach((it,i)=>{let next="";
+ if(it[0]===currentPush().exercise){let upcoming=pushLevels[data.pushLevel+1];next=upcoming?`Next: ${upcoming.exercise} (${upcoming.dose}) — unlock it after you can meet the current target with clean, pain-free form.`:"Final push-up level reached. Maintain quality reps or gradually build control and range."}
+ else if(it[0].startsWith("Pull-ups")){let nextSets=pullupCycle[(data.pullIndex+1)%pullupCycle.length];next=`Next: ${nextSets.join(" / ")} reps across 5 sets. The cycle advances after each saved strength session.`}
+ else {const progressionHints={
+ "Wrist warm-up":"Next: add a little range or time only while the movement stays comfortable.",
+ "Wrist circles":"Next: progress to gentle wrist rocks, then gradually increase comfortable loading.",
+ "Wrist rocks":"Next: gradually shift more bodyweight through the hands without discomfort.",
+ "Gentle wrist mobility":"Next: progress to controlled wrist rocks when these feel easy.",
+ "Wall slides":"Next: gradually increase pain-free overhead range; keep ribs down and avoid arching.",
+ "Supine shoulder flexion":"Next: aim for a little more overhead range while keeping ribs relaxed and down.",
+ "Incline scapular push-ups":"Next: use a lower incline, then progress toward floor scapular push-ups.",
+ "Quadruped shoulder taps":"Next: reduce torso movement, then progress toward a longer-lever plank variation.",
+ "Downward dog hold":"Next: work toward straighter knees and more comfortable shoulder flexion, without forcing range.",
+ "Downward dog":"Next: build a steady 30-second hold with comfortable shoulders.",
+ "Quadruped thoracic rotation":"Next: gradually improve controlled rotation without moving the hips.",
+ "Thoracic rotations":"Next: increase smooth, controlled range without forcing the twist.",
+ "Shoulder flexion practice":"Next: increase comfortable overhead range while keeping the lower ribs controlled.",
+ "Easy shoulder movement":"Next: choose a slightly larger comfortable range, not more effort."
+ };next=progressionHints[it[0]]||"Next: increase range, control or duration slightly only when this feels easy and pain-free."}
+ let row=document.createElement("div");row.className="exercise";row.innerHTML=`<input type="checkbox" aria-label="Complete ${it[0]}"><div><div class="exname">${it[0]}</div><div class="dose">${it[1]}</div><div class="cue">${it[2]}</div><div class="progression">${next}</div></div><input class="actual" type="text" placeholder="Actual" aria-label="Actual work for ${it[0]}">`;row.querySelector('input[type=checkbox]').onchange=e=>checks[i]=e.target.checked;list.appendChild(row)});
+ $("sessionNotes").value="";renderPicker();renderGoal();renderStats()}
+function renderGoal(){let p=currentPush();$("activeGoal").innerHTML=`<div class="eyebrow">Current push-up level</div><h3>${p.name}</h3><p>${p.goal}</p><p><b>Target:</b> ${p.dose}</p><div class="actions"><button class="primary" id="advancePush" ${data.pushLevel>=pushLevels.length-1?"disabled":""}>Manually advance push-up level</button><button id="advancePull">Manually advance pull-up step</button></div><p style="font-size:12px">Use the push-up button when you are ready for the next variation. The pull-up button skips to the next set sequence. Both changes apply to future sessions. Advance push-ups only when the current target is comfortable and controlled.</p>`;$("advancePush").onclick=()=>{if(data.pushLevel>=pushLevels.length-1)return;if(confirm("Advance to the next push-up variation?")){data.pushLevel++;persist();loadSession()}};$("advancePull").onclick=()=>{if(confirm("Manually advance the pull-up cycle to the next step?")){data.pullIndex++;persist();loadSession()}}}
+function saveSession(){let t=templates.find(x=>x.id===chosen);let actual=[...$("exerciseList").querySelectorAll(".actual")].map(x=>x.value.trim());let record={id:Date.now(),date:new Date().toISOString(),template:chosen,title:t.title,checks:{...checks},actual,notes:$("sessionNotes").value};data.sessions.push(record);if(t.category==="STRENGTH")data.pullIndex++;persist();renderHistory();loadSession();alert(t.category==="STRENGTH"?"Session saved. Pull-up progression advanced to the next strength-session step.":"Session saved.")}
+function renderStats(){let s=data.sessions;$("sessionsCount").textContent=s.length;$("strengthCount").textContent=s.filter(x=>["sa","sb"].includes(x.template)).length;$("pullupStage").textContent=(data.pullIndex%5+1)+"/5";$("consistencyBar").style.width=Math.min(100,s.length/30*100)+"%";let p=currentPush();$("currentFocus").textContent=p.name;$("focusDescription").textContent=p.goal}
+function show(v){["log","history","goals"].forEach(x=>$(x+"View").hidden=x!==v);document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===v));if(v==="history")renderHistory();if(v==="goals")renderGoals()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderHistory(){let arr=[...data.sessions].sort((a,b)=>b.date.localeCompare(a.date));$("historyList").innerHTML=arr.length?arr.map(r=>`<div class="historyitem"><div><b>${esc(r.title)}</b><small>${new Date(r.date).toLocaleString()} · ${Object.values(r.checks||{}).filter(Boolean).length} exercises checked</small>${r.actual?.some(Boolean)?`<small>Actual: ${r.actual.filter(Boolean).map(esc).join(" · ")}</small>`:""}${r.notes?`<small>${esc(r.notes)}</small>`:""}</div><button data-id="${r.id}">Delete</button></div>`).join(""):"No sessions saved yet.";document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{if(confirm("Delete this session?")){data.sessions=data.sessions.filter(r=>String(r.id)!==b.dataset.id);persist();renderHistory()}})}
+function renderGoals(){let p=data.pushLevel;let html=pushLevels.map((x,i)=>`<div class="mile"><b>${x.name}</b><small>${i<p?"Completed":i===p?"CURRENT LEVEL":"Upcoming"}</small><p>${x.goal}</p></div>`).join("");html+=`<div class="mile"><b>Pull-ups · Russian Fighter-style cycle</b><small>STEP ${(data.pullIndex%5)+1} OF 5</small><p>Next strength-session sets: ${pullSets().join(" – ")} reps. Complete all five sets with strict form, then the next strength session advances one step. After step 5, the sequence restarts at step 1. Keep at least one rest day between strength sessions.</p></div>`;$("milestones").innerHTML=html}
+$("saveSession").onclick=saveSession;$("clearChecks").onclick=()=>{checks={};loadSession()};$("resetForm").onclick=()=>{checks={};$("sessionNotes").value="";loadSession()};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.view));
+$("startDate").value=data.startDate||"";$("startDate").onchange=e=>{data.startDate=e.target.value;persist()};
+$("exportData").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="handstand-training-log.json";a.click();URL.revokeObjectURL(u)};
+renderPicker();loadSession();renderStats();
+</script></body></html>
